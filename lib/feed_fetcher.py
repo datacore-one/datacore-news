@@ -21,7 +21,12 @@ from typing import Optional
 # feedparser lives in .datacore/venv — system python is PEP-668 managed and
 # cannot host it. Callers invoke this as a bare `python3`, so put the venv on
 # sys.path before importing. No-op under the venv interpreter itself.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+for _d in (
+    Path(__file__).resolve().parents[2] / "dev" / "lib",
+    Path(__file__).resolve().parents[3] / "lib",
+):
+    if _d.is_dir() and str(_d) not in sys.path:
+        sys.path.insert(0, str(_d))
 try:
     import venv_bootstrap
 
