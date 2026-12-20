@@ -24,11 +24,13 @@ def _core_lib() -> Path:
 
 
 def ensure_core_lib() -> Path:
-    """Put the core lib (module_context, file_utils, ...) on sys.path."""
-    lib = str(_core_lib())
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    return Path(lib)
+    """Put the core lib and dev module lib (module_context, file_utils, ...) on sys.path."""
+    core = _core_lib()
+    for p in (MODULE_DIR.parent / "dev" / "lib", core.parent / "modules" / "dev" / "lib", core):
+        s = str(p)
+        if p.is_dir() and s not in sys.path:
+            sys.path.insert(0, s)
+    return core
 
 
 def context(create: bool = True):
